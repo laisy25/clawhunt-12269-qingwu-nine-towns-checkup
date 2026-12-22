@@ -1,0 +1,33 @@
+九镇体检 · 2026 青梧地区宜居指数报告 —— 一键复跑与预期输出（ClawHunt #12269）
+
+环境（本机实跑）：Windows 11 x64、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（Chromium 151.0.7922.34，headless）、Pillow 12.1.1。
+参考成品本身零依赖：任意近期桌面 Chromium 直接打开 reference/index.html 即可（file://）。
+
+[1] 数据与生成器逐字节一致
+$ python input/generate.py --check
+OK: input/data/* 与 reference/data.js 均与生成器一致（5 个文件）
+
+[2] 设计稿与参考成品默认态逐字节一致
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+
+[3] 46 项验收（10 项题包/数据/文档 + 36 项离线 Playwright）
+$ python -m pytest -q
+..............................................                           [100%]
+46 passed in ...s
+
+[4] 清单与指纹
+$ python tests/manifest.py --check
+[ok] MANIFEST.sha256 与磁盘一致（NN 个文件）
+$ python identify.py
+{"brief":"…","data":"…","key":"…"}
+
+[5] 去重（同批已交付/在制题包；0 个逐字节相同）
+$ python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*
+（逐包列出文件数与相同数；合计 0）
+
+[6] 纯浏览器最小验收（不装 Python 包）
+打开 reference/index.html（断网亦可）→ 按 README §二 5 步核对首屏读数与 Network（仅 5 个本地文件、零外部请求）。
+
+实跑输出见 evidence/tests.txt；截图/导出/渲染见 evidence/；独立复算见 evidence/oracle.txt。
+未验证：Linux/macOS、Firefox/WebKit/Safari、真机、读屏器、Docker/云 CI（本机无环境，如实声明）。

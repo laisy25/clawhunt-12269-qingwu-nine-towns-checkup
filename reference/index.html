@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="九镇体检 · 2026 青梧地区宜居指数报告：九镇 × 十二项指标，同一批 108 个读数在舆图 / 雷达 / 瀑布 / 弦图 / 体检单五种视图间连续变形切换的离线数据故事（虚构合成）。">
+  <title>九镇体检 · 2026 青梧地区宜居指数报告</title>
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-ready="false" data-view="map" data-town="s1" data-item="" data-animating="false" data-anim-t="1" data-playing="false">
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">梧</span>
+        <span class="brand-name">青梧规划院</span>
+        <span class="brand-en">QINGWU PLANNING INSTITUTE</span>
+      </div>
+      <div class="mast-meta">
+        <span>2026 年度体检</span><span class="dot" aria-hidden="true"></span><span>虚构样本</span><span class="dot" aria-hidden="true"></span><span>发布 2026-12-22</span>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-main">
+        <p class="hero-eyebrow">青梧地区 · 九镇宜居体检 · 十二项指标 · 108 个读数</p>
+        <h1 class="hero-title">九镇体检<span class="hero-dot" aria-hidden="true">.</span></h1>
+        <p class="hero-sub">2026 青梧地区宜居指数报告 —— 九镇 × 十二项，把每一分拆开看</p>
+      </div>
+      <div class="hero-side">
+        <div class="stamp" aria-hidden="true">
+          <span class="stamp-ring"></span>
+          <span class="stamp-top">青梧规划院</span>
+          <span class="stamp-mid">2026</span>
+          <span class="stamp-bot">年度体检</span>
+        </div>
+        <p class="hero-note">全部镇名、指标与读数为虚构合成<br>仅用于 Visual Coding 出题与评测</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="kpis" aria-label="六项关键读数">
+      <article class="kpi kpi-a">
+        <p class="kpi-label">综合分最高</p>
+        <p class="kpi-value" data-testid="kpi-top">—</p>
+        <p class="kpi-sub" data-testid="kpi-top-sub">—</p>
+      </article>
+      <article class="kpi kpi-b">
+        <p class="kpi-label">综合分最低</p>
+        <p class="kpi-value" data-testid="kpi-low">—</p>
+        <p class="kpi-sub" data-testid="kpi-low-sub">—</p>
+      </article>
+      <article class="kpi kpi-c">
+        <p class="kpi-label">综合分均值</p>
+        <p class="kpi-value" data-testid="kpi-mean">—</p>
+        <p class="kpi-sub" data-testid="kpi-mean-sub">—</p>
+      </article>
+      <article class="kpi kpi-d">
+        <p class="kpi-label">达标读数</p>
+        <p class="kpi-value" data-testid="kpi-pass">—</p>
+        <p class="kpi-sub" data-testid="kpi-pass-sub">—</p>
+      </article>
+      <article class="kpi kpi-e">
+        <p class="kpi-label">最短板指标</p>
+        <p class="kpi-value kpi-value-sm" data-testid="kpi-weak">—</p>
+        <p class="kpi-sub" data-testid="kpi-weak-sub">—</p>
+      </article>
+      <article class="kpi kpi-f">
+        <p class="kpi-label">最大落差</p>
+        <p class="kpi-value" data-testid="kpi-gap">—</p>
+        <p class="kpi-sub" data-testid="kpi-gap-sub">—</p>
+      </article>
+    </section>
+
+    <div class="stage">
+      <section class="card chart-card" id="chart-card" aria-labelledby="chart-heading">
+        <div class="chart-head">
+          <div class="chart-head-text">
+            <p class="eyebrow" data-testid="view-eyebrow">视图 1 / 5</p>
+            <h2 class="chart-title" id="chart-heading" data-testid="chart-title">舆图 · 松渡镇</h2>
+            <p class="chart-sub" data-testid="view-subtitle">九镇体检舆图 · 一镇一环</p>
+          </div>
+          <div class="view-tabs" role="tablist" aria-label="切换视图" data-testid="view-tabs"></div>
+        </div>
+
+        <div class="chart-wrap" data-testid="chart-wrap" tabindex="0" role="group"
+             aria-label="图表交互区：数字键 1 到 5 切换视图，左右方向键换镇，空格或 P 播放，Esc 取消指标">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-heading chart-desc" xmlns="http://www.w3.org/2000/svg">
+            <g id="static-layers"></g>
+            <g id="band-layer"></g>
+            <g id="link-layer"></g>
+            <g id="ring-layer"></g>
+            <g id="mark-layer"></g>
+            <g id="label-layer"></g>
+          </svg>
+        </div>
+        <p class="chart-desc sr-only" id="chart-desc"></p>
+        <p class="chart-desc sr-only" data-testid="live-status" role="status" aria-live="polite"></p>
+        <p class="view-hint" data-testid="view-hint"></p>
+
+        <div class="chart-controls">
+          <div class="town-group" role="radiogroup" aria-label="选择镇" data-testid="town-group"></div>
+          <div class="play-group">
+            <button class="btn btn-play" type="button" data-testid="play-toggle" aria-pressed="false">▶ 巡镇</button>
+            <label class="speed">
+              <span class="sr-only">播放速度</span>
+              <select data-testid="speed-select" aria-label="播放速度">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="legend-block">
+          <div class="legend-head">
+            <span class="legend-title">指标图例</span>
+            <span class="legend-note">按四维分组 · 点选可横向比对同一指标 · 再点或 Esc 取消 · 数字为九镇均分（相对得分）</span>
+          </div>
+          <div class="legend" role="group" aria-label="指标图例（点选指标）" data-testid="legend"></div>
+        </div>
+      </section>
+
+      <aside class="rail" aria-label="档案与导出">
+        <section class="card insight-card">
+          <p class="eyebrow">本镇看点</p>
+          <p class="insight" data-testid="insight">—</p>
+        </section>
+
+        <section class="card detail-card" data-testid="town-detail">
+          <div class="detail-head">
+            <div>
+              <p class="eyebrow">镇街档案</p>
+              <h3 class="detail-name" data-testid="town-name">—</h3>
+            </div>
+            <span class="chip" data-testid="town-chip">—</span>
+          </div>
+          <p class="detail-tag"><span data-testid="town-tag">—</span><span class="tag-dot" aria-hidden="true">·</span><span data-testid="town-blurb">—</span></p>
+          <div class="detail-rows" data-testid="town-rows"></div>
+        </section>
+
+        <section class="card detail-card" data-testid="item-detail">
+          <div class="detail-head">
+            <div>
+              <p class="eyebrow">指标档案</p>
+              <h3 class="detail-name" data-testid="item-name">—</h3>
+            </div>
+            <span class="chip" data-testid="item-chip">—</span>
+          </div>
+          <p class="item-def" data-testid="item-def">—</p>
+          <div class="detail-rows" data-testid="item-rows"></div>
+          <button class="btn btn-ghost btn-clear" type="button" data-testid="clear-item" hidden>清除指标（Esc）</button>
+        </section>
+
+      </aside>
+    </div>
+
+    <section class="card export-strip" aria-label="导出与分享">
+      <div class="export-head">
+        <p class="eyebrow">带走这一页</p>
+        <p class="export-note">SVG 为 1200×840 自包含海报（当前视图 + 当前镇）；CSV 为 108 行 × 12 列，与当前视图、当前镇无关。</p>
+      </div>
+      <div class="export-actions">
+        <button class="btn btn-primary" type="button" data-testid="export-svg">导出当前视图 SVG</button>
+        <button class="btn" type="button" data-testid="export-csv">导出数据 CSV</button>
+        <button class="btn" type="button" data-testid="copy-link">复制链接</button>
+      </div>
+      <p class="link-status" data-testid="link-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-head">
+        <div>
+          <p class="eyebrow">数据表</p>
+          <h3 class="table-title">108 个读数 · 12 列</h3>
+          <p class="table-sub">镇序 s1→s9、指标序 i1→i12；相对得分、加权贡献、达标判定由原始读数实时计算。</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表（108 行 × 12 列）</button>
+      </div>
+      <div class="table-wrap" id="data-table-wrap" data-testid="data-table-wrap" hidden>
+        <table data-testid="data-table"></table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-main">
+        <p><strong>口径</strong>：相对得分 = 九镇极差归一（0–100，负向指标反向）；加权贡献 = 相对得分 × 权重 ÷ 100；综合分 = 十二项加权贡献之和；达标按各指标绝对达标线判定（正向 ≥、负向 ≤，含端点）。</p>
+        <p><strong>声明</strong>：本页镇名、指标、读数与文案均为原创虚构合成，不对应任何真实地区、机构或统计口径；仅用于 Visual Coding 出题与评测。</p>
+      </div>
+      <div class="foot-side">
+        <p>青梧规划院 · 2026 年度体检</p>
+        <p>ClawHunt #12269 · MIT（训练 / 评测 / 改写）</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="tooltip" data-testid="tooltip" role="tooltip" hidden>
+    <div class="tt-title"></div>
+    <div class="tt-line tt-l1"></div>
+    <div class="tt-line tt-l2"></div>
+  </div>
+  <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

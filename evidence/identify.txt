@@ -1,0 +1,12 @@
+九镇体检 · 题目指纹（identify.py；三列 SHA-256）
+brief = SHA-256(brief.md)
+data  = SHA-256(input/data/meta.json + towns.json + indicators.json + readings.csv 按序拼接)
+key   = SHA-256(brief + data)
+
+{
+  "brief": "0ed5526f185ff6c33866bf5d433a76b2cc9c4ca03ada280e9e0bbdaf6f3c5ca9",
+  "data": "3d63721e00ab5c120ef98311426736445a2d02e5c1ba99fbd45e5f0b6f8c417c",
+  "key": "d35c72982770b0b6aa07c21d6e99620a6e4741d5d909644940efbfd8147cd4a2"
+}
+
+复跑：python identify.py ｜ 跨包逐文件比对：python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*

@@ -1,0 +1,9 @@
+# 九镇体检 · 交付包忽略项（tmp/ 为开发/截图缓存，不入库；evidence/、input/design/、tests/ 全部入库）
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+tmp/
+.DS_Store
+Thumbs.db

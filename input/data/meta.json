@@ -1,0 +1,86 @@
+{
+ "id": "qingwu-nine-towns-checkup",
+ "title": "九镇体检",
+ "subtitle": "2026 青梧地区宜居指数报告",
+ "brand": "青梧规划院",
+ "brandEn": "QINGWU PLANNING INSTITUTE",
+ "year": 2026,
+ "region": "青梧地区",
+ "edition": "2026 年度体检 · 虚构样本",
+ "release": "2026-12-22",
+ "townCount": 9,
+ "indicatorCount": 12,
+ "readingCount": 108,
+ "defaultView": "map",
+ "defaultTown": "s1",
+ "views": [
+  {
+   "id": "map",
+   "name": "舆图",
+   "en": "ATLAS",
+   "subtitle": "九镇体检舆图 · 一镇一环"
+  },
+  {
+   "id": "radar",
+   "name": "雷达",
+   "en": "RADAR",
+   "subtitle": "十二维相对得分 · 九镇轮廓"
+  },
+  {
+   "id": "fall",
+   "name": "瀑布",
+   "en": "CASCADE",
+   "subtitle": "十二项加权贡献如何累加成综合分"
+  },
+  {
+   "id": "chord",
+   "name": "弦图",
+   "en": "CHORD",
+   "subtitle": "长板与短板的距离"
+  },
+  {
+   "id": "sheet",
+   "name": "体检单",
+   "en": "SCORECARD",
+   "subtitle": "九镇 × 十二项达标对照"
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "H",
+   "name": "居住",
+   "weight": 25
+  },
+  {
+   "id": "M",
+   "name": "出行",
+   "weight": 25
+  },
+  {
+   "id": "S",
+   "name": "服务",
+   "weight": 25
+  },
+  {
+   "id": "E",
+   "name": "环境",
+   "weight": 25
+  }
+ ],
+ "speeds": [
+  0.5,
+  1,
+  2
+ ],
+ "transition": {
+  "view": 600,
+  "town": 420,
+  "item": 260,
+  "click": 280
+ },
+ "play": {
+  "baseMs": 1400,
+  "reducedMs": 1200
+ },
+ "note": "虚构合成数据，仅用于 Visual Coding 出题与评测；镇名、指标与读数均不对应真实统计。"
+}
