@@ -71,13 +71,29 @@
 - `python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*`：逐文件 SHA-256（跳过 `.git/__pycache__/.pytest_cache/node_modules/.venv/tmp`）；仅当相对路径与哈希同时相同才计入；相同文件数 == 0；同时比对视图 id 集合与主题词。
 - 范围：`evidence/cross-check.txt` 列出每个可比对题包的文件数与相同数（合计 0）；他人在制单与未交付包不在本机可核验范围（如实声明）。跨结构题包可用 `tests/cross_check.py`；同结构题包另可用 `identify.py`。
 
-## 5. 可验证的环境与未验证范围
+## 5. 授权改写示例（已验证；「允许改写」落到可执行动作）
+
+在**导数副本**（不在本仓库内改，避免破坏基线）中可验证 MIT 的 `modify / merge / publish` 权利：
+
+```sh
+# 1) 复制包（排除 .git/tmp）到 deriv/，在副本里把主题强调色 #D9583E 改为靛蓝 #1F5FA8：
+#    同步改 input/design/tokens.json、reference/styles.css、reference/engine.js 三处（各 2 处命中）
+# 2) 数据与定量口径不受影响：
+python input/generate.py --check        # 通过：input/data/* 与 data.js 未动
+python tests/oracle.py                  # 通过：独立复算照常输出
+python -m pytest -q tests/test_story.py -k "data_integrity or oracle_boundaries or generator_reproducible"   # 3 passed
+# 3) 与色值强绑定的视觉断言按预期转红（tokens/调色板断言），需同步 tokens 与断言——这正是允许改写/再加工的路径
+```
+
+实测（本机，副本 `deriv/`）：`generate.py --check` → OK（5 文件）；`oracle.py` → exit 0；`data_integrity / oracle_boundaries / generator_reproducible` → **3 passed**。结论：数据、口径、生成器与授权允许的改写（换色、换文案、增删视图、再分发）互不锁死；改写后须保留 `LICENSE` 版权与许可声明，并建议同步 `tokens.json`/断言/`MANIFEST`（再分发派生作品时）。
+
+## 6. 可验证的环境与未验证范围
 
 - **已实跑**：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（Chromium 151.0.7922.34，headless）、`offline=True` 断网上下文、`file://` 打开 `reference/index.html`；`python -m pytest -q` → **46 passed**（`evidence/tests.txt`）；`generate.py --check`、`make_design.py --check`、`manifest.py --check`、`identify.py`、`cross_check.py` 均通过。
 - **未验证（如实声明）**：Linux / macOS、Firefox / WebKit / Safari、真机（iOS/Android 硬件）、读屏器（NVDA/VoiceOver）、Docker 镜像内运行、云 CI。参考成品为纯静态 HTML/CSS/JS（无平台相关代码），预期在其他桌面 Chromium 同样运行；验收方可在 Linux/macOS 按 README 一键命令复跑，或按 README 最小启动验收 5 步手动核对。自动断言只驱动 Chromium。
 - **不做**：Docker/云 CI、真实数据/账号/后端、暗色主题、多语言、原生 App、真实地理（舆图为虚构示意）。
 
-## 6. 白名单 / 安全声明
+## 7. 白名单 / 安全声明
 
 - 参考成品不发起任何网络请求（`file://` 下仅 5 个本地文件：`index.html`、`styles.css`、`data.js`、`engine.js`、`app.js`）；无 `fetch` / `XMLHttpRequest` / WebSocket / 动态 import / `eval` / `innerHTML`。
 - 严格 CSP：`default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:`；无内联脚本、无 `<style>`、无 `style=` 属性（仅通过 CSSOM 设置 tooltip 定位）。

@@ -10,7 +10,9 @@
 
 - 环境：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（Chromium 151.0.7922.34，headless）、Pillow 12.1.1（仅尺寸校验）；`offline=True` 断网上下文；`file://` 打开 `reference/index.html`。
 - 实跑（`evidence/tests.txt`）：`python -m pytest -q` → **46 passed**（10 项题包/数据/文档 + 36 项离线 Playwright）。
+- **交付验证基线**：`main` commit **`59527b7`**；fresh clone（GitHub → 仓库外全新目录）于该 commit：`generate --check` ✓、`make_design --check` ✓、`manifest --check`（56 文件）✓、`pytest -q` → **46 passed in 112.32s**、`manifest --check` ✓（原文见 `evidence/fresh-clone.txt`，并追加于 `evidence/tests.txt` 末段）。其后提交仅文档/证据追加，参考成品、数据、测试逐字节未变。`evidence/MANIFEST.sha256` 的 SHA-256 校验值见 `evidence/fresh-clone.txt` 末行。
 - 其它命令：`python input/generate.py --check`（5 文件一致）、`python input/design/make_design.py --check`（2 文件逐字节一致）、`python tests/manifest.py --check`、`python identify.py`、`python tests/cross_check.py`（与同批 50 个 `clawhunt-*` 目录逐字节相同 0 个）。
+- **授权改写示例（已验证）**：导数副本把强调色三处（tokens/css/engine）由 `#D9583E` 改为 `#1F5FA8` → `generate.py --check` 通过、`oracle.py` 通过、`data_integrity/oracle_boundaries/generator` 3 passed（数据与定量口径不锁死；与色值强绑定的断言按预期需同步，详见 `SOURCES.md` §5）。
 - 页面：仅 5 个本地文件（`index.html / styles.css / data.js / engine.js / app.js`），零外部请求、零 console 错误；`file://` 直开。
 
 ## 3. 关键读数（与 `evidence/oracle.txt`、页面、CSV 三方一致）

@@ -131,7 +131,7 @@ python tests/manifest.py                            # 重建 evidence/MANIFEST.s
 ## 七、去重口径（第三方可自行判定）
 
 - **指纹**：`python identify.py` → `brief = SHA-256(brief.md)`；`data = SHA-256(input/data/meta.json + towns.json + indicators.json + readings.csv)`；`key = SHA-256(brief + data)`。与同批题包三列均不同。
-- **逐文件**：`python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*` → 同批题包逐文件 SHA-256，0 个逐字节相同；同时比对视图 id（本包 `map/radar/fall/chord/sheet` 与同批无交集）与主题词（九镇体检/青梧地区/宜居指数/… 0 命中）。
+- **逐文件**：`python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*`（一步命令：输入同批题包路径 → 逐包输出「文件数 / 逐字节相同数 / 相同文件清单 / 视图 id 集合 / 主题词命中」与合计）→ 同批 **50 个** `clawhunt-*` 目录逐文件 SHA-256，**0 个逐字节相同**；同时比对视图 id（本包 `map/radar/fall/chord/sheet` 与同批无交集）与主题词（九镇体检/青梧地区/宜居指数/… 0 命中）。`evidence/cross-check.txt` 归档完整输出，可在仓库内或 fresh clone（无同批目录时以归档 + `identify.txt` 指纹为准）复核。
 - **范围**：同批已交付/在制且本机可见的 `../clawhunt-1227*` 系列；他人在制单与未交付包不在本机可核验范围（如实声明）。`SOURCES.md` §4 给出与本批各包的场景/数据/视图/视觉差异对照表。
 
 ## 八、限制与未验证范围（如实声明）
@@ -141,4 +141,5 @@ python tests/manifest.py                            # 重建 evidence/MANIFEST.s
 - **不含 Docker / 云 CI**：任务不要求；参考成品是纯静态单页，`file://` + 离线 Chromium 与容器内等价，容器只会增加与题目无关的构建面。
 - **不做**：真实数据/后端/账号、地图/真实地理（舆图为虚构示意）、暗色主题、多语言、原生 App、第三方图表库/字体/图片。
 - **证据时间戳**：`evidence/tests.txt` 记录生成时的实跑耗时；重跑会改变耗时但不影响断言。
+- **交付验证基线（可核验）**：`main` 分支 **commit `59527b7`**（题包 + 46 项测试 + 证据 + 首轮评审文档补充）；fresh clone（`git clone --depth 1` 到仓库外全新目录）于该 commit 实跑 `python -m pytest -q` → **46 passed in 112.32s**，`generate --check`、`make_design --check`、`manifest --check`（56 文件）均通过（原文见 `evidence/fresh-clone.txt` 与 `evidence/tests.txt` 末段）；其后提交仅追加 `evidence/tests.txt`、`evidence/fresh-clone.txt` 与 README/SOURCES/summary 文案，参考成品、数据、测试与设计稿逐字节未变。`evidence/MANIFEST.sha256` 的 SHA-256 校验值见 `evidence/fresh-clone.txt` 末行；`python tests/manifest.py --check` 可随时复核 56 文件一致。
 - **交付与工期**：仓库已就绪，中标即可验收；正式交付后 24h 内配合验收，2 天内完成 1 轮修订。
