@@ -1,2 +1,22 @@
 ..............................................                           [100%]
 46 passed in 115.79s (0:01:55)
+
+========================================================================
+fresh clone 复核（git clone --depth 1 公共仓库到全新目录）
+Cloning into 'fresh'...
+=== fresh clone === 
+HEAD: 
+59527b70d622cdce91947a465540377d724a27e9
+ 
+$ python input/generate.py --check 
+OK: input/data/* 与 reference/data.js 均与生成器一致（5 个文件）
+$ python input/design/make_design.py --check 
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+$ python tests/manifest.py --check 
+[ok] MANIFEST.sha256 与磁盘一致（56 个文件）
+$ python -m pytest -q 
+..............................................                           [100%]
+46 passed in 112.32s (0:01:52)
+$ python tests/manifest.py --check 
+[ok] MANIFEST.sha256 与磁盘一致（56 个文件）
+DONE 

@@ -1,0 +1,22 @@
+九镇体检 · fresh clone 复核（GitHub 公共仓库 → 全新目录；本机 Windows 11 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151）
+仓库：https://github.com/laisy25/clawhunt-12269-qingwu-nine-towns-checkup.git
+命令：git clone --depth 1 <repo> fresh && cd fresh → generate --check → make_design --check → manifest --check → pytest -q → manifest --check
+说明：pytest 为离线 Chromium（offline=True；file://），不访问网络；Linux/macOS、Firefox/WebKit、真机未跑（如实声明）。
+
+Cloning into 'fresh'...
+=== fresh clone === 
+HEAD: 
+59527b70d622cdce91947a465540377d724a27e9
+ 
+$ python input/generate.py --check 
+OK: input/data/* 与 reference/data.js 均与生成器一致（5 个文件）
+$ python input/design/make_design.py --check 
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+$ python tests/manifest.py --check 
+[ok] MANIFEST.sha256 与磁盘一致（56 个文件）
+$ python -m pytest -q 
+..............................................                           [100%]
+46 passed in 112.32s (0:01:52)
+$ python tests/manifest.py --check 
+[ok] MANIFEST.sha256 与磁盘一致（56 个文件）
+DONE 
