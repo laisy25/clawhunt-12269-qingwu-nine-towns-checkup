@@ -38,7 +38,17 @@
 | `evidence/*` | 由 `pytest`、`tests/dump_oracle.py`、`tests/capture_evidence.py`、`tests/cross_check.py`、`tests/manifest.py` 实跑生成；`summary.md` 手写 | MIT |
 | `LICENSE`、`.gitignore`、`.gitattributes`、`pytest.ini` | 手写 | MIT |
 
-授权条款对应：`LICENSE` 为唯一授权文本（MIT 正文 + 授权范围说明：覆盖 AI 模型训练、评测与改写加工，含再分发/商用，须保留版权与许可声明）；`SOURCES.md` 不额外设限。预览与投标阶段不生效；正式交付后生效。
+授权条款对应（逐句映射到「训练 / 评测 / 改写」）：`LICENSE` 为唯一授权文本，正文采用 MIT 标准条款并附「授权范围说明」：
+
+| 授权项 | MIT 正文依据（`LICENSE`） | 本包结论 |
+| --- | --- | --- |
+| AI 模型训练可用 | `Permission is hereby granted, free of charge, ... to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software`（use / copy / modify） | 是：可复制、分析、用于训练与微调 |
+| 评测可用 | 同上 `use`、`copy`、`publish`、`distribute` | 是：可用于基准评测、复现与结果发布 |
+| 改写加工可用 | 同上 `modify`、`merge`、`publish`、`distribute`、`sublicense`、`and/or sell` | 是：可改写、再加工、再分发与商用（含加工结果） |
+| 须保留声明 | `The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.` | 保留 `LICENSE` 与版权行即可 |
+| 免责 | `THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND ...` | 不提供担保；虚构数据不构成真实评价 |
+
+`LICENSE` 末尾「授权范围说明」再次明确：全部内容原创、全部数据虚构；MIT 授权明确覆盖 AI 模型训练、评测与改写加工（含加工结果再分发与商用）；预览与投标阶段不生效，正式交付后生效。`SOURCES.md` 不额外设限。
 
 ## 4. 与同批题目的差异对照（去重）
 

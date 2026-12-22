@@ -79,8 +79,9 @@ python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*   # 与
 
 首次安装：`python -m pip install pytest==9.2.0 playwright==1.62.0 pillow` + `python -m playwright install chromium`；测试在 `offline=True` 的浏览器上下文运行，不访问网络。离线机器可用 `pip download` 缓存 wheel（同上固定版本）。
 
-**46 项测试 ↔ 5 条验收对照（验收方速查）**：
+**「干净环境」定义（可判定）**：全新 `git clone` 或解压目录、无额外环境变量与本地缓存（仅 `evidence/` 与 `input/design/` 随包提供）；参考成品只用**近期桌面 Chromium**（版本下限：支持 ES5、SVG、CSS Grid、`prefers-reduced-motion` 的桌面 Chromium；实测 151.0.7922.34）以 `file://` 直开 `reference/index.html`；自动断言只驱动 Chromium（Playwright 自带 151）。**仅承诺桌面 Chromium**：Firefox / WebKit / Safari、Linux / macOS、真机、读屏器未验证（见 §八），验收方可在对应环境按本节命令复跑或按 §二 手动核对。
 
+**46 项测试 ↔ 5 条验收对照（验收方速查）**：
 | 验收原文 | 对应用例（`tests/test_story.py`） |
 | --- | --- |
 | 1 四部分齐全、一个目录/仓库 | `test_four_parts_present`、`test_readme_commands_and_limits`、`test_evidence_bundle_and_manifest` |
@@ -136,7 +137,7 @@ python tests/manifest.py                            # 重建 evidence/MANIFEST.s
 ## 八、限制与未验证范围（如实声明）
 
 - **实跑环境**：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（Chromium 151，headless）、`offline=True`、`file://`。`python -m pytest -q` → **46 passed**（见 `evidence/tests.txt`）。
-- **未验证**：Linux / macOS、Firefox / WebKit / Safari、真机（iOS/Android 硬件）、读屏器、Docker 镜像内运行、云 CI。本机无对应环境，**不伪造跨环境记录**；参考成品为纯静态 HTML/CSS/JS（无平台相关代码），预期在其他桌面 Chromium 同样运行。验收方可在 Linux/macOS 按 §四 命令复跑（预期 46 passed），或用 §二 最小启动验收手动核对；自动断言只驱动 Chromium。
+- **未验证**：Linux / macOS、Firefox / WebKit / Safari、真机（iOS/Android 硬件）、读屏器、Docker 镜像内运行、云 CI。本机无对应环境，**不伪造跨环境记录**；参考成品为纯静态 HTML/CSS/JS（无平台相关代码），预期在其他桌面 Chromium 同样运行。**本包仅承诺桌面 Chromium**（下限：支持 ES5/SVG/CSS Grid/`prefers-reduced-motion` 的近期版本；实测 151.0.7922.34）；验收方可在 Linux/macOS 按 §四 命令复跑（预期 46 passed），或用 §二 最小启动验收手动核对；自动断言只驱动 Chromium。
 - **不含 Docker / 云 CI**：任务不要求；参考成品是纯静态单页，`file://` + 离线 Chromium 与容器内等价，容器只会增加与题目无关的构建面。
 - **不做**：真实数据/后端/账号、地图/真实地理（舆图为虚构示意）、暗色主题、多语言、原生 App、第三方图表库/字体/图片。
 - **证据时间戳**：`evidence/tests.txt` 记录生成时的实跑耗时；重跑会改变耗时但不影响断言。

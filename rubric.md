@@ -91,7 +91,26 @@
 - **非 P0（4 条，标 ○）**：V1、V2、V8、F6——允许验收方人工复核；如判「否」须写明具体视觉/观感理由（例如首屏拥挤、颜色纪律破坏），且不影响其余 32 条自动判定。
 - **总判定**：36 条中「是」≥ 33 条 **且** P0 全部「是」→ 通过；否则不通过。
 
-## 八、复跑
+## 八、rubric 自检反例（抽检 rubric 本身是否可判定）
+
+验收方可用下列「注入式反例」抽检：若把对应错误注入参考成品，对应条目必须判「否」，否则该条不可判定、需退回 rubric：
+
+| 注入的错误 | 应判「否」的条目 | 判定依据（自动用例） |
+| --- | --- | --- |
+| 五视图任一标记数 107/108（漏渲染 1 枚） | Q9、V5 | `test_map_geometry_oracle`、`test_transition_timing_easing_and_midframe`（标记数 108 断言） |
+| 瀑布视图零贡献块仍给最小宽度（可见 108） | Q7、V2 | `test_fall_geometry_zero_blocks_and_totals`（96 可见 / 12 个 w=0） |
+| 视图切换 601ms 才收束，或 520ms 已收束 | V5、V6 | `test_transition_timing_easing_and_midframe`（520ms 仍动 / 620ms 收束） |
+| 综合分并列写成第 5/第 6（未并列或未跳号） | Q3 | `test_town_switch_and_tie_rank`、`test_oracle_boundaries_ties_and_thresholds` |
+| 达标总数 59/108 或均值 54.7 | Q1、Q8 | `test_kpis_and_default_story`、`test_insight_all_views_and_towns` |
+| 九镇均值按指标小数位截断（i6 75.3 → 75） | Q10 | `test_export_csv_exact_and_state_independent` |
+| 手机 390 宽出现整页横滚（scrollWidth=391） | V8、F11 | `test_mobile_layout_and_compact_geometry` |
+| 五视图只实现 4 种，或只换配色不换编码 | V2、F1 | `test_static_layers_content`、`test_insight_all_views_and_towns` |
+| 授权只写「仅限学习使用」、不含训练/评测/改写 | S3 | `test_sources_license_and_compliance` |
+| 与同批某包逐字节相同文件 ≥1 | S5 | `test_identify_and_cross_package_dedup`、`cross-check.txt` |
+
+> 每类 V / F / Q / S 的逐条反例已写在第一至四节「反例（不通过示例）」列；本表用于抽检 rubric 本身的灵敏度（例如 V8/F12/Q10/S6 各取一条注入）。
+
+## 九、复跑
 
 ```sh
 python input/generate.py --check
