@@ -20,3 +20,23 @@ $ python -m pytest -q
 $ python tests/manifest.py --check 
 [ok] MANIFEST.sha256 与磁盘一致（56 个文件）
 DONE 
+
+========================================================================
+最终组合提交复核（7901bcd：仅追加文档/证据与 MANIFEST；参考成品/数据/测试/设计稿与 59527b7 逐字节未变）
+仓库：https://github.com/laisy25/clawhunt-12269-qingwu-nine-towns-checkup.git
+命令：git clone --depth 1 <repo> fresh2 → generate --check → make_design --check → manifest --check → 数据/文档层 10 项测试
+HEAD：7901bcd26d51023124af503dd8b00714f1386c13
+
+$ python input/generate.py --check
+OK: input/data/* 与 reference/data.js 均与生成器一致（5 个文件）
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+$ python tests/manifest.py --check
+[ok] MANIFEST.sha256 与磁盘一致（56 个文件）
+$ python -m pytest -q tests/test_story.py -k "数据/文档层 10 项"
+..........                                                               [100%]
+10 passed, 36 deselected in 4.63s
+（完整 46 项 fresh clone 记录见上一节，于 59527b7；该 commit 与本 commit 之间仅 README/SOURCES/summary/MANIFEST/证据文案差异，代码、数据、测试、设计稿逐字节未变。）
+
+evidence/MANIFEST.sha256 的 SHA-256 校验值：
+9e6e4370950c1415a8b62905b6ad7c6031393697394697efd8fad65f3f287945
